@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEDC · RISE Pilot · FY 2026</title>
+<style>
+:root{
+  --red:#F6323E; --red-d:#C81E2B; --ink:#2E2925; --ink2:#6B635C; --ink3:#A39A92;
+  --bg:#F6F3F0; --card:#FFFFFF; --line:#E9E3DD; --soft:#FBF8F6;
+  --teal:#1F8A9E; --green:#1E9E6A; --amber:#D99A00; --bad:#D92D3A; --violet:#7A5AF8; --blue:#2F6FED;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Avenir Next","Avenir","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 8px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand b{font-size:26px;letter-spacing:-.5px;font-weight:800}
+.brand b i{color:var(--red);font-style:normal}
+.brand span{display:block;font-size:10px;letter-spacing:2.2px;color:var(--ink3);text-transform:uppercase;margin-top:2px}
+.brand em{display:inline-block;margin-top:10px;font-style:normal;font-size:10.5px;letter-spacing:1px;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.grp{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3);padding:12px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:9px 12px;border-radius:12px;font-weight:600;color:var(--ink2);width:100%}
+.nav:hover{background:var(--soft)}
+.nav.on{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(246,50,62,.25)}
+.nav .n{margin-left:auto;font-size:11px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 7px}
+.nav.on .n{background:#fff;color:var(--red)}
+.sidefoot{margin-top:auto;padding:12px 10px 0;font-size:11px;color:var(--ink3);border-top:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:700;letter-spacing:1.2px;color:var(--ink2);font-size:10.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.link{background:none;border:0;padding:0;color:var(--ink3);text-decoration:underline;font-size:11px}
+main{padding:22px 30px 60px;min-width:0}
+.top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.6px;flex:1;min-width:240px}
+.top h1 small{display:block;font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-top:6px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600}
+select.pill{appearance:auto}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:var(--red-d)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.banner{background:#FFF7E0;border:1px solid #F2DFA3;color:#6B5200;border-radius:12px;padding:8px 14px;font-size:12.5px;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card h2{margin:0 0 12px;font-size:18px;letter-spacing:-.2px}
+.muted{color:var(--ink2)}.tiny{font-size:11.5px;color:var(--ink3)}
+.kick{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+.hero{background:linear-gradient(135deg,#F6323E 0%,#B81524 100%);color:#fff;border:0}
+.hero .kick{color:rgba(255,255,255,.75)}
+.hero .big{font-size:64px}
+.bar{height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.hero .bar{background:rgba(255,255,255,.25)}.hero .bar>i{background:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+td .tag.wrap{white-space:normal;border-radius:10px}
+.tag:before{flex:none;content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-exc{color:#0B6B8A;background:#E2F4F8}.s-on{color:#12724B;background:#E3F5EC}.s-watch{color:#8A6100;background:#FFF3D1}.s-off{color:#A3141F;background:#FDE4E6}
+.s-pend{color:#5B42C9;background:#EEE9FF}.s-na{color:var(--ink2);background:#EFEAE5}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:700}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sec td{background:var(--soft);font-weight:800;color:var(--red-d);font-size:12.5px;letter-spacing:.3px}
+tr.row:hover td{background:#FFFCFA;cursor:pointer}
+.kname{font-weight:700}.kdesc{font-size:12px;color:var(--ink2)}
+.code{font-size:10.5px;color:var(--ink3);letter-spacing:.8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:700;color:var(--ink2)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpi{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:12px 0}
+.stat div b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.stat div span{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.edit{border:1px dashed var(--ink3);border-radius:8px;padding:2px 6px;width:96px;font-weight:800;font-size:20px;background:#fff}
+.note{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;background:var(--soft)}
+.bands{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.bands div{font-size:11px;text-align:center;padding:6px 2px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.bands div.hit{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ai{border:1px solid #E5DEFF;background:#FAF8FF;border-radius:12px;padding:12px 14px}
+.ai .kick{color:var(--violet)}
+.tree{display:grid;gap:10px}
+.node{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.node.l1{border-left:5px solid var(--red)}.node.l2{margin-left:26px;border-left:5px solid var(--ink)}.node.l3{margin-left:52px;border-left:5px solid var(--ink3);background:var(--soft)}
+.rowf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp{flex:1}
+.glyph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+textarea.csv{width:100%;min-height:210px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk>b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;flex:none}
+.chk>b.ok{background:var(--green)}.chk>b.no{background:var(--bad)}.chk>b.wn{background:var(--amber)}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12.5px}
+.chip:hover{border-color:var(--violet);color:var(--violet)}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:86%}
+.msg.q{background:var(--ink);color:#fff;margin-left:auto}
+.msg.a{background:#FAF8FF;border:1px solid #E5DEFF}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.show{opacity:1}
+#tour{position:fixed;right:22px;bottom:22px;z-index:40}
+#tourbox{position:fixed;right:22px;bottom:74px;width:340px;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.18);padding:16px;display:none;z-index:40}
+#tourbox.show{display:block}
+#tourbox ol{margin:8px 0 0;padding-left:20px}#tourbox li{margin-bottom:8px}
+#tourbox li button{font-weight:700;color:var(--red-d);background:none;border:0;padding:0;text-decoration:underline}
+.spark{display:block}
+#signin{position:fixed;inset:0;background:rgba(46,41,37,.55);backdrop-filter:blur(6px);z-index:60;display:none;overflow:auto;padding:40px 16px}
+#signin.show{display:block}
+.si{max-width:880px;margin:0 auto;background:var(--card);border-radius:20px;padding:28px}
+.acct{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.acct:hover{border-color:var(--red);box-shadow:0 6px 16px rgba(246,50,62,.12)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.r-exec{color:#A3141F;background:#FDE4E6}.r-cpm{color:#5B42C9;background:#EEE9FF}.r-owner{color:#0B6B8A;background:#E2F4F8}.r-reporter{color:#8A6100;background:#FFF3D1}.r-audit{color:#3D3833;background:#EFEAE5}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.deck{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px}
+.thumb{display:block;width:100%;border:2px solid transparent;border-radius:12px;padding:3px;background:none;margin-bottom:6px;position:relative}
+.thumb.on{border-color:var(--red)}.thumb .slide{pointer-events:none;border-radius:8px}
+.thumb>span{position:absolute;left:8px;top:6px;font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:0 6px;z-index:2}
+.slide{container-type:inline-size;aspect-ratio:16/9;width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Avenir Next","Avenir","Segoe UI",system-ui,sans-serif}
+.sl-in{flex:1;padding:3.6cqw 5.5cqw 0;display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
+.sl-foot{display:flex;justify-content:space-between;align-items:center;padding:0 5.5cqw 1.3cqw;height:4.6cqw;font-size:1cqw;letter-spacing:.12cqw;text-transform:uppercase;position:relative;z-index:2}
+.sl-foot span{opacity:.6}.sl-foot img{height:3cqw;width:auto;max-width:16cqw;object-fit:contain}
+.slide svg.arch{position:absolute;left:0;bottom:0;width:100%;height:11cqw;z-index:0}
+.th-content svg.arch{bottom:4.2cqw;height:6.5cqw}
+.sl-kick{font-size:1.1cqw;letter-spacing:.2cqw;text-transform:uppercase;font-weight:600;color:var(--ink2)}
+.sl-t{font-size:3.1cqw;font-weight:600;line-height:1.08;margin:.5cqw 0 1.6cqw;min-height:1em;text-transform:uppercase;color:var(--red)}
+.sl-b{font-size:1.95cqw;line-height:1.5;white-space:pre-wrap;min-height:1em}
+.sl-s{font-size:1.6cqw;line-height:1.42}
+.sl-big{font-size:9.5cqw;font-weight:600;line-height:1;color:var(--red)}
+.sl-row{display:flex;gap:4cqw;align-items:flex-start}
+.sl-stat b{display:block;font-size:2.8cqw;font-weight:600}.sl-stat span{font-size:.95cqw;letter-spacing:.15cqw;text-transform:uppercase;opacity:.65;font-weight:600}
+.sl-bar{height:.9cqw;border-radius:9cqw;background:rgba(128,128,128,.25);flex:1}.sl-bar i{display:block;height:100%;border-radius:9cqw;background:var(--red)}
+.slide table{font-size:1.6cqw}.slide th{font-size:.95cqw;padding:.6cqw .9cqw;color:inherit;opacity:.65;border-color:rgba(128,128,128,.3)}.slide td{padding:.7cqw .9cqw;border-color:rgba(128,128,128,.3)}
+.slide .tag{font-size:1.1cqw;padding:.3cqw 1cqw}.slide .tag:before{width:.7cqw;height:.7cqw}
+.slide svg.spark{width:100%;height:auto}
+.slide [contenteditable]{outline:none;border-radius:.6cqw}.slide [contenteditable]:hover{box-shadow:0 0 0 2px rgba(122,90,248,.3)}.slide [contenteditable]:focus{box-shadow:0 0 0 2px var(--violet)}
+.ar{font-family:"GE Dinar One","Helvetica Neue LT Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+/* title and divider slides: red field, white arch */
+.th-title{background:var(--red);color:#fff;border-color:transparent}
+.th-title .sl-t{color:#fff}.th-title .sl-kick{color:#fff;opacity:.9}.th-title .sl-foot{color:var(--ink)}
+/* 0601+ vision slides: teal field, white cards, yellow numerals */
+.th-vision{background:linear-gradient(115deg,#175C8A 0%,#2B93A0 55%,#47AB99 100%);color:#fff;border-color:transparent}
+.th-vision .sl-t,.th-vision .sl-big{color:#fff}.th-vision .sl-kick{color:#fff;opacity:.85}.th-vision .sl-bar i{background:#fff}
+.th-vision .spark polyline,.th-dark .spark polyline{stroke:#fff}.th-vision .spark circle,.th-dark .spark circle{fill:#fff}
+.v-mark{font-size:7cqw;font-weight:700;letter-spacing:-.3cqw;line-height:1}
+.v-grid{display:grid;gap:1.4cqw;margin-top:1.6cqw}
+.v-card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:1.2cqw;padding:1.4cqw 1.5cqw}
+.v-g{font-size:5cqw;font-weight:700;color:#FFC629;line-height:1;text-align:center;margin-bottom:.8cqw}
+.v-line{display:flex;justify-content:space-between;gap:1cqw;font-size:1.25cqw;line-height:1.35;padding:.45cqw 0;border-top:1px solid rgba(255,255,255,.22)}
+.v-line b{font-weight:600}
+/* charcoal */
+.th-dark{background:#2E2925;color:#fff;border-color:transparent}.th-dark .sl-t,.th-dark .sl-big{color:#fff}.th-dark .sl-kick{color:#fff;opacity:.7}
+#present{position:fixed;inset:0;background:#000;z-index:80;display:none;place-items:center}
+#present.show{display:grid}
+#present .wrap{width:min(100vw,177.78vh)}#present .slide{border:0;border-radius:0}
+#present .hint{position:fixed;bottom:10px;right:14px;color:#fff;opacity:.5;font-size:12px}
+#printdeck{display:none}
+.report{max-width:900px}
+@media (max-width:1100px){.deck{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.kpi{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
+@media (max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.g2,.g4{grid-template-columns:1fr}main{padding:16px}}
+@page deck{size:1280px 720px;margin:0}
+@media print{body.deckprint .app{display:none!important}body.deckprint #printdeck{display:block}
+.pslide{page:deck;width:1280px;height:720px;break-after:page;overflow:hidden}.pslide .slide{width:1280px;height:720px;border:0;border-radius:0}
+.side,.top .ctl,#tour,#tourbox,#signin,#present,#toast,.banner,.noprint{display:none!important}.app{display:block}main{padding:0}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>NEDC<i>.</i></b><span>Nama Electricity Distribution</span><em>RISE performance demonstration</em></div>
+    <div id="nav"></div>
+    <div class="sidefoot">
+      <div class="live"><span class="dot"></span> PILOT · FY 2026</div>
+      <div style="margin-top:6px">Illustrative data only.<br>RISE production is hosted in Oman.</div>
+    </div>
+  </aside>
+  <main>
+    <div class="top">
+      <h1 id="title"></h1>
+      <div class="ctl">
+        <select class="pill" id="per" title="Reporting period"></select>
+        <button class="pill" id="acct" data-act="switch" title="Sign out"></button>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<button class="btn pri" id="tour" data-act="tour">Demo tour</button>
+<div id="tourbox"></div>
+<div id="toast"></div>
+<div id="signin"></div>
+<div id="present"></div>
+<div id="printdeck"></div>
+
+<script src="config.js"></script>
+<script src="scoring.js?v=f8440e74d4"></script>
+<script>
+/* =====================================================================
+   NEDC · RISE pilot. Screens ported from the single-file mockup; data, sign-in and permissions live on the server.
+   ALL FIGURES ARE ILLUSTRATIVE. Replace KPIS / BANDS with the client's
+   KPI terms of reference before any use with real data.
+   ===================================================================== */
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const PERSP=[
+  {id:'fin',num:'3.1',name:'Financial'},
+  {id:'ops',num:'3.2',name:'Operations'},
+  {id:'icv',num:'3.3',name:'ICV & RDI'},
+  {id:'csi',num:'3.4',name:'Customer · CSI'},
+  {id:'cmp',num:'3.5',name:'Compliance'}];
+const PILLARS=[
+  {id:'zero',glyph:'0',name:'Safe · Clean · Secure',tag:'Zero harm, zero emissions, zero cyber threats',color:'#F6323E',
+   targets:[['0 Lost Time Injury','صفر إصابات عمل','CMP-01'],['Net Zero Emissions','صفر انبعاثات',null],['0 Cyber Threats','صفر تهديدات سيبرانية',null]]},
+  {id:'sixty',glyph:'60',name:'Efficient · Resilient · Sustainable',tag:'Losses, restoration time and financial sustainability',color:'#01474D',
+   targets:[['6% Electricity Losses','٦٪ فاقد الكهرباء','OPS-03'],['60 SAIDI','٦٠ متوسط مدة استعادة التيار','OPS-01'],['60% Leverage','٦٠٪ الرافعة المالية',null]]},
+  {id:'one',glyph:'1',name:'Reliable · Swift · Responsive',tag:'One interruption, one-day connection, one-day response',color:'#123756',
+   targets:[['1 SAIFI','١ معدل تكرار انقطاع التيار','OPS-02'],['1 Day Connection','توصيل في يوم واحد','CSI-02'],['1 Day Customer Request','طلبات العملاء في يوم واحد','CSI-02']]},
+  {id:'plus',glyph:'+',name:'Continuous Growth · Beyond Targets',tag:'People and Culture, Governance, Technology Transformation',color:'#734278',
+   targets:[['Continuous Growth','نمو مستمر','score'],['Beyond Targets','تجاوز الأهداف','exc']]}];
+/* five-band scoring: achievement % -> score. Configurable per KPI ToR. */
+let BANDS=[];   /* loaded from the server's band table, so they can be replaced without a code change */
+/* type 'cum' = builds through the year (target = annual × months/12); 'rate' = flat target. */
+let KPIS=[];    /* loaded from the server (seeded from the mockup's illustrative figures) */
+const OKRS=[
+ {o:'Deliver a safer, more reliable network',pl:'zero',krs:[['Keep SAIDI within the annual allowance','OPS-01'],['Keep SAIFI within the annual allowance','OPS-02'],['Hold LTIFR at or below target','CMP-01']]},
+ {o:'Protect financial health while funding growth',pl:'sixty',krs:[['Achieve budgeted EBITDA','FIN-01'],['Complete OPEX optimization milestones','FIN-04'],['Reduce technical losses to plan','OPS-03']]},
+ {o:'Keep the one-day promise to customers',pl:'one',krs:[['Close requests within one day','CSI-02'],['Reach the CSI target','CSI-01']]}
+];
+const SAMPLE_CSV=`KPI,Month,Actual
+FIN-01,2026-08,123.9
+FIN-02,2026-08,100
+FIN-03,2026-08,8
+FIN-04,2026-08,9
+OPS-01,2026-08,74
+OPS-02,2026-08,0.79
+OPS-03,2026-08,6.2
+OPS-04,2026-08,38
+OPS-09,2026-08,12
+ICV-01,2026-08,37
+ICV-02,2026-08,0.51
+CSI-01,2026-08,eighty two
+CSI-02,2026-08,89
+CMP-01,2026-08,0.8
+CMP-02,2026-08,100`;
+
+/* ---------------- roles and pilot accounts ---------------- */
+const PERMS=[['enter','Submit KPI figures'],['note','Write status updates'],['approve','Approve or reject submissions'],['direct','Load data without approval'],['deck','Edit decks in Deck Studio'],['present','Present decks and board report'],['users','Manage accounts and roles'],['audit','See the audit trail']];
+const ROLES={
+ exec:{name:'Executive',desc:'Reads the whole scorecard, asks RISE and presents decks. Cannot change any figure.',p:['present','audit']},
+ cpm:{name:'Corporate Performance',desc:'Owns the scorecard. Approves submissions, loads data, manages accounts and edits decks.',p:['enter','note','approve','direct','deck','present','users','audit']},
+ owner:{name:'KPI Owner',desc:'Submits figures and status updates for their own KPIs only. Everything goes for approval.',p:['enter','note','present']},
+ reporter:{name:'Data Reporter',desc:'Submits monthly figures for assigned KPIs only. No status updates, no audit trail.',p:['enter']},
+ audit:{name:'Auditor',desc:'Read-only access to the scorecard, the approvals history and the full audit trail.',p:['audit']}};
+function deck0(){return {theme:'nama',logo:'',n:9,slides:[
+ {id:1,type:'title',title:'Corporate Performance Review',sub:''},
+ {id:2,type:'vision',title:'Our Company Vision'},
+ {id:3,type:'score',title:'Where we stand'},
+ {id:4,type:'persp',title:'Performance by perspective'},
+ {id:5,type:'pillar',title:'',pl:'sixty'},
+ {id:6,type:'kpi',title:'',kpi:'OPS-01',body:''},
+ {id:7,type:'risks',title:'Early warnings and recommended actions'},
+ {id:8,type:'text',title:'Decisions requested',body:'Approve the recovery plan for service reliability\nConfirm owners and dates for the watch-list KPIs\nNote the projected year-end corporate score'}]};}
+
+/* ---------------- state: the server holds the data; this tab keeps only what the person is looking at ---------------- */
+/* where the API lives: the same site by default; config.js may point at a hosted Postgres API and carry its public key */
+const CFG=window.NEDC_CONFIG||{};
+const API=CFG.api||'/rise2/rest/v1/rpc/';
+const AI=CFG.ai===undefined?'/nedc/ai':CFG.ai;
+const TOKEN_KEY='nedc-pilot-token',UI_KEY='nedc-pilot-ui';
+let TOKEN=null;try{TOKEN=sessionStorage.getItem(TOKEN_KEY);}catch(e){}
+let TEMP_PW=null;
+function fresh(){return {data:{},per:0,uid:null,users:[],deck:deck0(),ds:0,view:'vision',persp:'fin',sel:null,extras:{},notes:{},approvals:[],audit:[],okr:false,chat:[],csv:'',flash:null,mustChange:false,ready:false,perSet:false,err:''};}
+let S=fresh();
+try{const u=JSON.parse(sessionStorage.getItem(UI_KEY));if(u){['per','view','persp','okr','ds'].forEach(k=>{if(u[k]!=null)S[k]=u[k];});S.perSet=true;}}catch(e){}
+function save(){try{sessionStorage.setItem(UI_KEY,JSON.stringify({per:S.per,view:S.view,persp:S.persp,okr:S.okr,ds:S.ds}));}catch(e){}}
+async function api(fn,args){
+  let r;try{r=await fetch(API+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},CFG.key?{apikey:CFG.key}:{},TOKEN?{'x-nedc-session':TOKEN}:{}),body:JSON.stringify(args||{})});}
+  catch(e){throw new Error('The pilot server did not answer. Check the connection and try again.');}
+  let j=null;try{j=await r.json();}catch(e){}
+  if(r.ok)return j;
+  if(r.status===401&&TOKEN&&fn!=='nedc_sign_in'){signedOut();S.err='Your session has ended. Sign in again.';render();throw new Error(S.err);}
+  throw new Error(j&&j.message?j.message:'The request was refused ('+r.status+').');}
+function signedOut(){TOKEN=null;TEMP_PW=null;try{sessionStorage.removeItem(TOKEN_KEY);}catch(e){}const ui={per:S.per,view:S.view,persp:S.persp,okr:S.okr,ds:S.ds,perSet:S.perSet};S=Object.assign(fresh(),ui);csvRows=null;}
+async function refresh(){const st=await api('nedc_state');
+  S.uid=st.me.id;S.mustChange=!!st.must_change;
+  if(st.must_change){S.users=[st.me];S.ready=false;return;}
+  KPIS=st.kpis;BANDS=st.bands;S.data=st.data;S.notes=st.notes;S.approvals=st.approvals;S.deck=st.deck;S.extras=st.extras||{};S.users=st.users||[st.me];S.audit=st.audit||[];
+  if(!S.ready){S.ready=true;if(!S.perSet)S.per=latest();}}
+/* one server action: do it, read the shared data again, say what happened. A refusal from the server is shown as it is. */
+async function act(fn,args,okMsg){try{const r=await api(fn,args);await refresh();const m=typeof okMsg==='function'?okMsg(r):okMsg;if(m)toast(m);return r;}
+  catch(e){toast(e.message);try{if(TOKEN)await refresh();}catch(x){}return null;}}
+function apiLog(kind,detail){if(TOKEN)api('nedc_log_event',{p_kind:kind,p_detail:detail||null}).catch(()=>{});}
+const K=id=>KPIS.find(k=>k.id===id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const me=()=>S.users.find(u=>u.id===S.uid&&u.on)||{id:null,name:'Not signed in',email:'',role:'audit',scope:'all'};
+const can=p=>!!me().id&&ROLES[me().role].p.includes(p);
+const inScope=id=>me().scope==='all'||me().scope.includes(id);
+const initials=n=>n.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const scopeText=u=>u.scope==='all'?'All KPIs':u.scope.length?u.scope.join(', '):'No KPIs assigned';
+function latest(){return NedcScoring.latest(CTX());}
+function log(){}   /* the server writes the audit trail */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400);}
+
+/* ---------------- scoring: one shared module (scoring.js) for every screen, the deck and the answers ---------------- */
+const CTX=()=>({kpis:KPIS,bands:BANDS,data:S.data});
+const tgt=NedcScoring.tgt,ach=NedcScoring.ach,status=NedcScoring.status;
+const band=x=>NedcScoring.band(CTX(),x),calc=(k,i)=>NedcScoring.calc(CTX(),k,i),total=(list,i)=>NedcScoring.total(CTX(),list,i),
+  forecast=k=>NedcScoring.forecast(CTX(),k),risks=()=>NedcScoring.risks(CTX());
+function insight(k){const L=latest(),c=calc(k,L),f=forecast(k),a=S.data[k.id];const prev=L>0?calc(k,L-1):c;
+  const dir=c.ach>prev.ach+0.3?'improved':c.ach<prev.ach-0.3?'slipped':'held steady';
+  let s=`${k.name} is at ${fmt(c.ach,1)}% of its year-to-date target in ${MONTHS[L]} (${c.st[1].toLowerCase()}). Achievement has ${dir} since ${MONTHS[Math.max(0,L-1)]}. `;
+  s+=`At the current trend the year would close near ${fmt(f.ye,k.dec)}${k.unit==='%'?'%':k.unit?' '+k.unit:''} against ${fmt(k.annual,k.dec)}, which scores ${f.score} (${f.st[1].toLowerCase()}).`;
+  return s;}
+
+/* ---------------- submissions, approvals and CSV validation run on the server ---------------- */
+function pending(){return S.approvals.filter(p=>p.st==='pending');}
+
+/* ---------------- small render helpers ---------------- */
+function spark(k,upto,w=220,h=56){const a=S.data[k.id].slice(0,upto+1),t=a.map((_,i)=>tgt(k,i));const all=a.concat(t);
+  const mn=Math.min(...all),mx=Math.max(...all),r=(mx-mn)||1;const X=i=>a.length<2?w/2:6+i*(w-12)/(a.length-1),Y=v=>h-6-(v-mn)/r*(h-12);
+  const line=arr=>arr.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Actual against target trend"><polyline points="${line(t)}" fill="none" stroke="#A39A92" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="${line(a)}" fill="none" stroke="#F6323E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(a.length-1).toFixed(1)}" cy="${Y(a[a.length-1]).toFixed(1)}" r="3.5" fill="#F6323E"/></svg>`;}
+const tag=st=>`<span class="tag ${st[0]}">${st[1]}</span>`;
+const pct=v=>v==null?'–':fmt(v,1)+'%';
+
+/* ---------------- views ---------------- */
+const NAV=[['Strategic',[['vision','0601+ Vision']]],
+ ['Performance',[['score','Corporate Score'],['details','Performance Details']]],
+ ['Execution',[['cascade','Alignment & Cascade']]],
+ ['Intelligence',[['risk','Risk Radar'],['ask','Ask RISE'],['smart','SMART KPI Check']]],
+ ['Reporting',[['board','Board Report'],['deck','Deck Studio']]],
+ ['Governance',[['intake','Data Intake'],['approvals','Approvals'],['audit','Audit Trail'],['users','Accounts & Roles']]]];
+const NEED={intake:'enter',audit:'audit',users:'users'};
+const TITLES={vision:['0601+ Vision','Strategy pillars and how today\'s performance moves each one'],score:['Corporate Performance Score','Weighted scorecard, calculated live from the KPI terms of reference'],
+ details:['Performance Details','Every KPI with its target, trend, scoring band and review status'],cascade:['Alignment & Cascade','From strategy pillar to corporate KPI to owning unit to initiative'],
+ risk:['Risk Radar','Early warning on KPIs trending away from the year-end target'],ask:['Ask RISE','Ask questions about performance in plain language'],
+ smart:['SMART KPI Check','Validate a KPI definition before it enters the scorecard'],intake:['Data Intake','Load monthly actuals from a file. No system integration needed'],
+ approvals:['Approvals','Maker and checker control over every figure and status update'],audit:['Audit Trail','Who changed what, and when'],board:['Board Report','One-page performance pack, ready to print or save as PDF'],
+ deck:['Deck Studio','Build the management deck from live data, edit it, present it, export it'],users:['Accounts & Roles','Who can sign in, what each role can do, and which KPIs each account controls']};
+
+function vVision(i){
+  const cards=PILLARS.map(p=>{const ks=KPIS.filter(k=>k.pl===p.id),sc=total(ks,i),st=status(sc==null?null:sc>=100?100:sc>=50?50:0);
+    return `<div class="card"><div class="rowf" style="flex-wrap:nowrap;align-items:flex-start"><div class="glyph" style="background:${p.color};flex:none">${p.glyph}</div><div style="min-width:0"><h3>${p.name}</h3><div class="tiny">${p.tag}</div></div></div>
+    <div class="big" style="margin:16px 0 8px">${fmt(sc,0)}<span style="font-size:14px;color:var(--ink3);letter-spacing:0;font-weight:600"> score · target 100</span></div>
+    <div class="bar"><i style="width:${Math.min(100,sc/1.2)}%;background:${p.color}"></i></div>
+    <div class="rowf" style="margin-top:10px">${tag(st)}<span class="tiny">${ks.length} KPIs · ${ks.reduce((s,k)=>s+k.w,0)}% weight</span></div><div class="tiny" style="margin-top:10px;line-height:1.6"><b>Vision targets:</b> ${p.targets.map(t=>t[0]).join(' · ')}</div></div>`;}).join('');
+  const rows=PILLARS.map(p=>`<tr class="sec"><td colspan="5">${p.glyph} · ${p.name}</td></tr>`+KPIS.filter(k=>k.pl===p.id).map(k=>{const c=calc(k,i);
+    return `<tr class="row" data-act="open" data-id="${k.id}"><td><div class="kname">${k.name}</div><div class="code">${k.id} · ${k.unitName}</div></td><td class="num">${fmt(c.t,k.dec)}</td><td class="num">${fmt(c.a,k.dec)}</td><td class="num">${pct(c.ach)}</td><td>${tag(c.st)}</td></tr>`;}).join('')).join('');
+  return `<div class="grid g4">${cards}</div>
+  <div class="card" style="margin-top:16px"><div class="rowf"><div style="font-size:54px;font-weight:800;color:var(--teal);letter-spacing:-2px">0601+</div>
+  <div style="flex:1;min-width:240px"><h2 style="margin:0">Safe. Resilient. Reliable. <span style="color:var(--red)">Empowered.</span></h2><div class="muted">Each corporate KPI is linked to one pillar, so the pillar score moves the moment a KPI owner reports a figure.</div></div></div></div>
+  <div class="card" style="margin-top:16px"><h2>KPIs behind each pillar</h2><table><tr><th>KPI</th><th class="num">YTD target</th><th class="num">YTD actual</th><th class="num">Achievement</th><th>Status</th></tr>${rows}</table></div>`;}
+
+function vScore(i){const sc=total(KPIS,i),on=KPIS.filter(k=>calc(k,i).score>=100).length,exc=KPIS.filter(k=>calc(k,i).score>=120).length;
+  const prev=i>0?total(KPIS,i-1):null;
+  const persp=PERSP.map(p=>{const ks=KPIS.filter(k=>k.p===p.id);return `<div class="card"><div class="kick">${p.num} ${p.name}</div><div class="big" style="font-size:28px;margin:8px 0">${fmt(total(ks,i),0)}</div><div class="tiny">${ks.reduce((s,k)=>s+k.w,0)}% of corporate weight</div></div>`;}).join('');
+  const rows=PERSP.map(p=>`<tr class="sec"><td colspan="8">${p.num} ${p.name}</td></tr>`+KPIS.filter(k=>k.p===p.id).map(k=>{const c=calc(k,i);
+    return `<tr class="row" data-act="open" data-id="${k.id}"><td><div class="kname">${k.name}</div><div class="kdesc">${k.desc}</div></td><td class="num">${k.w}%</td><td class="num">${fmt(c.t,k.dec)}</td><td class="num">${fmt(c.a,k.dec)}</td><td class="num">${pct(c.ach)}</td><td class="num">${c.score==null?'–':c.score}</td><td class="num">${c.score==null?'–':fmt(k.w*c.score/100,2)}</td><td>${tag(c.st)}</td></tr>`;}).join('')).join('');
+  return `<div class="grid" style="grid-template-columns:1.2fr 1fr 1fr 1fr">
+   <div class="card hero"><div class="kick">Master total · YTD ${MONTHS[i]} 2026</div><div class="big" style="margin:10px 0 14px">${fmt(sc,1)}<span style="font-size:24px">%</span></div><div class="bar"><i style="width:${Math.min(100,sc/1.2)}%"></i></div><div style="font-size:12px;margin-top:8px;opacity:.85">Target 100 · stretch to 120</div></div>
+   <div class="card"><div class="kick">Change on last month</div><div class="big" style="margin:10px 0">${prev==null?'–':(sc-prev>=0?'+':'')+fmt(sc-prev,1)}</div><div class="tiny">points since ${i>0?MONTHS[i-1]:'–'}</div></div>
+   <div class="card"><div class="kick">On or above target</div><div class="big" style="margin:10px 0">${on} / ${KPIS.length}</div><div class="tiny">including ${exc} exceptional</div></div>
+   <div class="card"><div class="kick">Awaiting approval</div><div class="big" style="margin:10px 0">${pending().length}</div><div class="tiny">figures and status updates</div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px">${persp}</div>
+  <div class="card" style="margin-top:16px"><div class="rowf"><h2 style="margin:0">Corporate Scorecard 2026</h2><span class="sp"></span><button class="btn sm noprint" data-act="csv">Export CSV</button></div>
+  <table style="margin-top:10px"><tr><th>KPI</th><th class="num">Weight</th><th class="num">YTD target</th><th class="num">YTD actual</th><th class="num">Achievement</th><th class="num">Score</th><th class="num">Weighted</th><th>Status</th></tr>${rows}
+  <tr><td><b>Corporate score</b></td><td class="num"><b>${KPIS.reduce((s,k)=>s+k.w,0)}%</b></td><td colspan="4"></td><td class="num"><b>${fmt(sc,2)}</b></td><td></td></tr></table></div>`;}
+
+function kpiCard(k,i){const c=calc(k,i),L=latest(),canEdit=can('enter')&&inScope(k.id)&&i===L;const n=S.notes[k.id];const pv=S.approvals.find(p=>p.st==='pending'&&p.id===k.id&&p.type==='value');
+  const pn=S.approvals.find(p=>p.st==='pending'&&p.id===k.id&&p.type==='note');
+  const bands=BANDS.slice().reverse().map(b=>`<div class="${c.band===b?'hit':''}">${b.label}<br><b>${b.score}</b></div>`).join('');
+  return `<div class="card" id="k-${k.id}" style="margin-bottom:16px"><div class="rowf"><div><div class="code">${k.id} · ${k.higher?'Higher is better':'Lower is better'}</div><h2 style="margin:2px 0 0">${k.name}</h2><div class="muted">${k.desc}</div></div><span class="sp"></span>${tag(c.st)}<span class="tag s-na">Weight ${k.w}%</span></div>
+  <div class="kpi" style="margin-top:8px"><div>
+    <div class="stat"><div><span>YTD target</span><b>${fmt(c.t,k.dec)}</b></div>
+      <div><span>YTD actual · ${MONTHS[i]}</span>${canEdit?`<input class="edit" data-edit="${k.id}" value="${c.a==null?'':c.a}" aria-label="Actual for ${k.name}">`:`<b>${fmt(c.a,k.dec)}</b>`}</div>
+      <div><span>Achievement</span><b>${pct(c.ach)}</b></div><div><span>Score</span><b>${c.score==null?'–':c.score}</b></div><div><span>Unit</span><b style="font-size:15px;padding-top:6px">${k.unit||'ratio'}</b></div></div>
+    ${pv?`<div class="tag s-pend">New value ${fmt(pv.val,k.dec)} awaiting approval</div>`:''}
+    <div class="kick" style="margin-top:12px">Illustrative scoring bands · achievement → score</div><div class="bands">${bands}</div>
+    <div class="tiny" style="margin-top:8px">Owner: ${k.owner} · Unit: ${k.unitName} · Annual target ${fmt(k.annual,k.dec)}${k.unit==='%'?'%':k.unit?' '+k.unit:''}</div>${extrasHTML(k)}
+  </div><div>
+    <div class="kick">Trend · actual (red) against target (dashed)</div>${spark(k,i,300,70)}
+    <div class="ai" style="margin-top:8px"><div class="kick">RISE insight · calculated from scorecard data</div><div style="margin-top:4px">${esc(insight(k))}</div></div>
+  </div></div>
+  <div style="margin-top:14px"><div class="rowf"><span class="kick">Status update</span>${n?`<span class="tag ${n.st==='approved'?'s-on':n.st==='rejected'?'s-off':'s-pend'}">${n.st}</span>`:''}${pn?'<span class="tag s-pend">Awaiting approval</span>':''}</div>
+    ${!(can('note')&&inScope(k.id))?`<div class="muted" style="margin-top:6px">${n&&n.st==='approved'?esc(n.text):'No approved update yet.'}</div>`
+     :`<textarea class="note" data-note="${k.id}" placeholder="Progress, blockers and corrective action">${esc(pn?pn.text:n?n.text:'')}</textarea><div class="rowf" style="margin-top:8px"><span class="sp"></span><button class="btn pri sm" data-act="note" data-id="${k.id}">${can('approve')?'Save and confirm':'Submit for approval'}</button></div>`}
+  </div></div>`;}
+function vDetails(i){const tabs=PERSP.map(p=>`<button class="tab ${S.persp===p.id?'on':''}" data-act="persp" data-id="${p.id}">${p.num} ${p.name}</button>`).join('');
+  const ks=KPIS.filter(k=>k.p===S.persp);const p=PERSP.find(x=>x.id===S.persp);
+  return `<div class="tabs">${tabs}</div><div class="rowf" style="margin-bottom:12px"><h2 style="margin:0">${p.name} perspective</h2><span class="sp"></span><span class="kick">${ks.reduce((s,k)=>s+k.w,0)}% corporate weight · score ${fmt(total(ks,i),0)}</span></div>
+  ${can('enter')&&i!==latest()?'<div class="banner">Figures can be edited for the latest period only. Select '+MONTHS[latest()]+' to enter data.</div>':''}
+  ${ks.map(k=>kpiCard(k,i)).join('')}`;}
+
+const NEDC_OKR_VIEW=false;
+function vCascade(i){if(!NEDC_OKR_VIEW)S.okr=false;const tog=!NEDC_OKR_VIEW?'':`<div class="tabs"><button class="tab ${!S.okr?'on':''}" data-act="okr" data-id="0">Scorecard cascade (KPI)</button><button class="tab ${S.okr?'on':''}" data-act="okr" data-id="1">OKR view</button></div>`;
+  if(S.okr){return tog+`<div class="banner">The same data, organised as Objectives and Key Results. Each key result reads its progress from a scorecard KPI, so there is one version of the numbers.</div>`+
+    OKRS.map(o=>{const pl=PILLARS.find(p=>p.id===o.pl);const pr=o.krs.map(([n,id])=>Math.min(100,calc(K(id),i).ach||0));const avg=pr.reduce((a,b)=>a+b,0)/pr.length;
+    return `<div class="tree" style="margin-bottom:16px"><div class="node l1"><div class="rowf"><div><div class="kick">Objective · ${pl.name}</div><b style="font-size:16px">${o.o}</b></div><span class="sp"></span><b>${fmt(avg,0)}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%;background:var(--red)"></i></div></div>
+    ${o.krs.map(([n,id],j)=>{const c=calc(K(id),i);return `<div class="node l2"><div class="rowf"><div><div class="kick">Key result ${j+1} · ${id}</div><b>${n}</b></div><span class="sp"></span>${tag(c.st)}<b>${fmt(pr[j],0)}%</b></div></div>`;}).join('')}</div>`;}).join('');}
+  return tog+PILLARS.map(p=>{const ks=KPIS.filter(k=>k.pl===p.id);
+    return `<div class="tree" style="margin-bottom:18px"><div class="node l1" style="border-left-color:${p.color}"><div class="rowf"><div class="glyph" style="background:${p.color};width:36px;height:36px;font-size:16px">${p.glyph}</div><div><div class="kick">Strategy pillar</div><b style="font-size:16px">${p.name}</b></div><span class="sp"></span><b>Score ${fmt(total(ks,i),0)}</b></div></div>
+    ${ks.map(k=>{const c=calc(k,i);return `<div class="node l2"><div class="rowf"><div><div class="kick">Corporate KPI · ${k.id} · ${k.w}%</div><b>${k.name}</b><div class="tiny">${k.unitName} · ${k.owner}</div></div><span class="sp"></span>${tag(c.st)}<button class="btn sm" data-act="open" data-id="${k.id}">Open</button></div></div>
+      ${k.init.map(n=>`<div class="node l3"><div class="rowf"><div style="flex:1;min-width:200px"><div class="kick">Initiative · due ${n.due}</div>${n.n}</div><div style="width:160px"><div class="bar"><i style="width:${n.prog}%"></i></div></div><b style="width:44px;text-align:right">${n.prog}%</b></div></div>`).join('')}`;}).join('')}</div>`;}).join('');}
+
+function vRisk(){const L=latest(),rs=risks();
+  const rows=rs.map(({k,f})=>`<tr class="row" data-act="open" data-id="${k.id}"><td><div class="kname">${k.name}</div><div class="code">${k.id} · ${k.owner}</div></td><td>${tag(f.now.st)}</td><td class="num">${pct(f.now.ach)}</td><td class="num">${fmt(f.ye,k.dec)} / ${fmt(k.annual,k.dec)}</td><td>${tag(f.st)}</td><td class="num">${fmt(k.w*(100-Math.min(100,f.score))/100,2)}</td></tr>`).join('');
+  const recs=rs.filter(r=>r.k.rec).slice(0,4).map(({k,f})=>`<div class="ai" style="margin-bottom:10px"><div class="rowf"><span class="kick">${k.id} · ${k.name}</span><span class="sp"></span>${tag(f.st)}</div><div style="margin-top:6px">${esc(k.rec)}</div><div class="tiny" style="margin-top:6px">Suggested owner: ${k.owner}</div></div>`).join('');
+  const fy=(()=>{let w=0,s=0;KPIS.forEach(k=>{const f=forecast(k);w+=k.w;s+=k.w*f.score;});return s/w;})();
+  return `<div class="grid g3"><div class="card"><div class="kick">Score today · ${MONTHS[L]}</div><div class="big" style="margin-top:10px">${fmt(total(KPIS,L),1)}%</div></div>
+   <div class="card"><div class="kick">Projected year-end score</div><div class="big" style="margin-top:10px">${fmt(fy,1)}%</div><div class="tiny">if each KPI keeps its last three months' trend</div></div>
+   <div class="card"><div class="kick">KPIs needing attention</div><div class="big" style="margin-top:10px">${rs.length}</div><div class="tiny">below target now or projected below target</div></div></div>
+  <div class="card" style="margin-top:16px"><h2>Early warning list</h2>${rs.length?`<table><tr><th>KPI</th><th>Now</th><th class="num">Achievement</th><th class="num">Year-end projection / target</th><th>Projected</th><th class="num">Score points at risk</th></tr>${rows}</table>`:'<div class="muted">Nothing flagged.</div>'}</div>
+  <div class="card" style="margin-top:16px"><h2>Recommended actions</h2><div class="tiny" style="margin:-4px 0 10px">Calculated from scorecard data</div>${recs||'<div class="muted">No actions suggested.</div>'}</div>`;}
+
+function answer(q){const L=latest(),t=q.toLowerCase();const k=KPIS.find(k=>t.includes(k.id.toLowerCase())||k.name.toLowerCase().split(/[ ·]+/).filter(w=>w.length>3).some(w=>t.includes(w)));
+  if(k)return insight(k)+(k.rec?' Recommendation: '+k.rec:'');
+  if(/risk|attention|worr|behind|off track|problem/.test(t)){const rs=risks();return rs.length?`${rs.length} KPIs need attention: `+rs.map(r=>`${r.k.name} (${fmt(r.f.now.ach,0)}% now, projected ${r.f.st[1].toLowerCase()})`).join('; ')+'.':'No KPI is currently flagged.';}
+  if(/best|strong|exceed|good news/.test(t)){const b=KPIS.filter(k=>calc(k,L).score>=120);return b.length?'Exceptional this period: '+b.map(k=>`${k.name} (${fmt(calc(k,L).ach,0)}%)`).join(', ')+'.':'No KPI is in the exceptional band this period.';}
+  if(/score|overall|corporate|summary|board|headline/.test(t)){const sc=total(KPIS,L),on=KPIS.filter(k=>calc(k,L).score>=100).length;const worst=risks()[0];
+    return `The corporate score is ${fmt(sc,1)}% for year to date ${MONTHS[L]}. ${on} of ${KPIS.length} KPIs are on or above target.`+(worst?` The biggest drag is ${worst.k.name} at ${fmt(worst.f.now.ach,0)}% of target.`:'');}
+  if(/pillar|0601|vision|strategy/.test(t))return PILLARS.map(p=>`${p.name}: score ${fmt(total(KPIS.filter(k=>k.pl===p.id),L),0)}`).join('; ')+'.';
+  if(/approv|pending/.test(t))return `${pending().length} items are awaiting approval.`;
+  return 'I can answer questions about the corporate score, a specific KPI (for example SAIDI or EBITDA), the strategy pillars, risks, or pending approvals.';}
+function vAsk(){const chips=['What is the corporate score?','Which KPIs are at risk?','Why is SAIDI off track?','How is EBITDA doing?','What is going well?','Score by pillar'];
+  return `<div class="card"><div class="tiny">In this pilot, each answer says where it came from: calculated from the approved scorecard data, or, when the presenter has switched it on, a demonstration answer from an external language model that is given only the illustrative scorecard figures. In production, RISE answers with its Oman-hosted language model over the same governed data.</div>
+  <div class="chips">${chips.map(c=>`<button class="chip" data-act="chip">${c}</button>`).join('')}</div>
+  <div id="chat">${S.chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}${m.r==='a'&&!m.wait?`<div class="tiny" style="margin-top:6px;opacity:.75">${m.src==='model'?'Demonstration answer from an external language model, on illustrative data. Production RISE uses its Oman-hosted model.':'Calculated from scorecard data'}</div>`:''}</div>`).join('')||'<div class="muted" style="padding:20px 0">Pick a question above or type your own.</div>'}</div>
+  <div class="rowf" style="margin-top:12px"><input id="q" class="pill" style="flex:1;border-radius:12px" placeholder="Ask about a KPI, the score, risks…" aria-label="Question"><button class="btn pri" data-act="ask">Ask</button></div></div>`;}
+
+const SMART_BAD={name:'Improve customer service',def:'Make customers happier',unit:'',base:'',target:'',owner:'',freq:'',pl:'',src:''};
+const SMART_GOOD={name:'One-Day Promise',def:'Percentage of new connection and service requests closed within one working day of a complete application, measured monthly from the customer service system',unit:'%',base:'83',target:'85',owner:'Chief Commercial Affairs Officer',freq:'Monthly',pl:'one',src:'Customer service system export'};
+let smartForm=Object.assign({},SMART_BAD);
+function smartCheck(f){const words=f.def.trim().split(/\s+/).filter(Boolean).length,b=parseFloat(f.base),t=parseFloat(f.target);const out=[];
+  out.push(['Specific',words>=12&&/(percentage|number|rate|ratio|average|total|share|count|index|minutes|days)/i.test(f.def),words>=12?'Definition should name what is counted (a percentage, number, rate, average…).':'Definition is too short. State what is measured, for whom, and how it is counted.']);
+  out.push(['Measurable',!!f.unit.trim()&&!isNaN(t),'Add a unit and a numeric target.']);
+  const stretch=!isNaN(b)&&!isNaN(t)&&b!==0?Math.abs(t-b)/Math.abs(b):null;
+  out.push(['Achievable',stretch!=null&&stretch<=0.5?true:stretch==null?false:'warn',stretch==null?'Add a baseline so the stretch can be judged.':`Target is ${fmt(stretch*100,0)}% away from baseline. Confirm it is realistic within the year.`]);
+  out.push(['Relevant',!!f.pl&&!!f.owner.trim(),'Link the KPI to a strategy pillar and name an accountable owner.']);
+  out.push(['Time-bound',!!f.freq&&!!f.src.trim(),'Set the reporting frequency and the data source.']);
+  return out;}
+function vSmart(){const f=smartForm,res=smartCheck(f),pass=res.filter(r=>r[1]===true).length;
+  const inp=(k,l,ph)=>`<div class="field"><label for="sm-${k}">${l}</label><input id="sm-${k}" data-sm="${k}" value="${esc(f[k])}" placeholder="${ph||''}"></div>`;
+  return `<div class="grid g2"><div class="card"><div class="rowf"><h2 style="margin:0">KPI definition</h2><span class="sp"></span><button class="btn sm" data-act="smart" data-id="bad">Weak example</button><button class="btn sm" data-act="smart" data-id="good">Strong example</button></div>
+   <div style="margin-top:12px">${inp('name','KPI name')}<div class="field"><label for="sm-def">Definition</label><textarea id="sm-def" data-sm="def" rows="3">${esc(f.def)}</textarea></div>
+   <div class="grid g3">${inp('unit','Unit','%')}${inp('base','Baseline','83')}${inp('target','Target','85')}</div>
+   ${inp('owner','Accountable owner')}<div class="grid g2"><div class="field"><label for="sm-freq">Frequency</label><select id="sm-freq" data-sm="freq"><option value="">Select</option>${['Monthly','Quarterly','Annually'].map(x=>`<option ${f.freq===x?'selected':''}>${x}</option>`).join('')}</select></div>
+   <div class="field"><label for="sm-pl">Strategy pillar</label><select id="sm-pl" data-sm="pl"><option value="">Select</option>${PILLARS.map(p=>`<option value="${p.id}" ${f.pl===p.id?'selected':''}>${p.name}</option>`).join('')}</select></div></div>
+   ${inp('src','Data source')}</div></div>
+  <div class="card"><div class="rowf"><h2 style="margin:0">Validation result</h2><span class="sp"></span><span class="tag ${pass===5?'s-on':pass>=3?'s-watch':'s-off'}">${pass} of 5 passed</span></div>
+   <div style="margin-top:10px">${res.map(([n,ok,msg])=>`<div class="chk"><b class="${ok===true?'ok':ok==='warn'?'wn':'no'}">${ok===true?'✓':ok==='warn'?'!':'×'}</b><div><b>${n}</b><div class="muted">${ok===true?'Meets the standard.':msg}</div></div></div>`).join('')}</div>
+   <div class="ai" style="margin-top:12px"><div class="kick">Governance rule</div><div style="margin-top:4px">${pass===5?'This KPI can be submitted to Corporate Performance for inclusion in the scorecard.':'A KPI cannot enter the scorecard until all five checks pass. The owner sees exactly what to fix.'}</div></div></div></div>`;}
+
+let csvRows=null;
+function vIntake(){const L=latest(),rows=csvRows;const ok=rows?rows.filter(r=>r.lvl!=='err').length:0,er=rows?rows.filter(r=>r.lvl==='err').length:0,wn=rows?rows.filter(r=>r.lvl==='warn').length:0;
+  return `<div class="grid g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)"><div class="card"><h2>1 · Load the monthly file</h2><div class="muted">Latest period loaded: <b>${MONTHS[L]} 2026</b>. Paste rows or choose a CSV file with three columns: KPI code, month, year-to-date actual.</div>
+   <div class="rowf" style="margin:12px 0"><input type="file" id="file" accept=".csv,text/csv" aria-label="CSV file"><span class="sp"></span><button class="btn sm" data-act="sample">Load sample ${MONTHS[Math.min(11,L+1)]} file</button></div>
+   <textarea class="csv" id="csv" spellcheck="false" aria-label="CSV rows" placeholder="KPI,Month,Actual">${esc(S.csv)}</textarea>
+   <div class="rowf" style="margin-top:10px"><span class="sp"></span><button class="btn pri" data-act="validate">Validate</button></div></div>
+  <div class="card"><div class="rowf"><h2 style="margin:0">2 · Validation</h2><span class="sp"></span>${rows?`<span class="tag s-on">${ok-wn} ready</span><span class="tag s-watch">${wn} to check</span><span class="tag s-off">${er} rejected</span>`:''}</div>
+   ${rows?`<table style="margin-top:10px"><tr><th>Line</th><th>KPI</th><th>Month</th><th class="num">Actual</th><th>Result</th></tr>${rows.map(r=>`<tr><td>${r.line}</td><td style="white-space:nowrap">${esc(r.id)}</td><td style="white-space:nowrap">${esc(r.month)}</td><td class="num">${esc(r.raw)}</td><td><span class="tag wrap ${r.lvl==='ok'?'s-on':r.lvl==='warn'?'s-watch':'s-off'}">${esc(r.msg)}</span></td></tr>`).join('')}</table>
+   <div class="rowf" style="margin-top:12px"><span class="tiny">Rejected rows are never loaded. Fix them in the file and validate again.</span><span class="sp"></span><button class="btn pri" data-act="load" ${ok&&can('enter')?'':'disabled'}>${can('direct')?`Load ${ok} rows`:`Submit ${ok} rows for approval`}</button></div>
+   ${!can('enter')?'<div class="tiny" style="margin-top:6px">This account cannot load data.</div>':''}`
+   :'<div class="muted" style="margin-top:10px">Validation checks every row for a known KPI code, a valid month, a numeric value, and unusual jumps against last month.</div>'}</div></div>`;}
+
+function vApprovals(){const ps=S.approvals;const row=p=>{const k=K(p.id);const what=p.type==='value'?`${MONTHS[p.i]} value: <b>${fmt(p.val,k.dec)}</b> <span class="tiny">(was ${fmt(p.old,k.dec)})</span>`:`Status update: “${esc(p.text.slice(0,90))}${p.text.length>90?'…':''}”`;
+    return `<tr><td><div class="kname">${k.name}</div><div class="code">${p.id}</div></td><td>${what}</td><td>${esc(p.by)}<div class="tiny">${p.src||'Status update'}</div></td><td>${p.st==='pending'?(can('approve')?`<button class="btn sm pri" data-act="approve" data-id="${p.n}">Approve</button> <button class="btn sm" data-act="reject" data-id="${p.n}">Reject</button>`:'<span class="tag s-pend">Pending</span>'):`<span class="tag ${p.st==='approved'?'s-on':'s-off'}">${p.st}</span><div class="tiny">by ${esc(p.dec||'')}</div>`}</td></tr>`;};
+  return `<div class="card"><div class="rowf"><h2 style="margin:0">Approval queue</h2><span class="sp"></span><span class="tag s-pend">${pending().length} pending</span><button class="btn sm pri" data-act="approveall" ${pending().length&&can('approve')?'':'disabled'}>Approve all</button></div>
+   ${!can('approve')?'<div class="tiny" style="margin-top:6px">Only Corporate Performance accounts can approve. Sign in with a Corporate Performance account to approve.</div>':''}
+   ${ps.length?`<table style="margin-top:10px"><tr><th>KPI</th><th>Change</th><th>Submitted by</th><th>Decision</th></tr>${ps.map(row).join('')}</table>`:'<div class="muted" style="margin-top:12px">Nothing submitted yet. Enter a figure as KPI Owner, or load a file in Data Intake.</div>'}</div>`;}
+
+function vAudit(){return `<div class="card"><div class="rowf"><h2 style="margin:0">Audit trail</h2><span class="sp"></span><span class="tiny">${S.audit.length} entries · kept on the pilot server; no entry can be changed or deleted</span></div>
+  ${S.audit.length?`<table style="margin-top:10px"><tr><th>When</th><th>Account</th><th>Role</th><th>Action</th></tr>${S.audit.map(a=>`<tr><td style="white-space:nowrap">${new Date(a.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}</td><td>${esc(a.who||'')}</td><td>${a.role}</td><td>${esc(a.msg)}</td></tr>`).join('')}</table>`:'<div class="muted" style="margin-top:12px">No actions recorded yet.</div>'}</div>
+  <div class="grid g3" style="margin-top:16px"><div class="card"><h3>Role-based access</h3><div class="muted">Five roles, each with a fixed set of permissions. KPI owners and data reporters can only touch the KPIs assigned to them.</div></div>
+  <div class="card"><h3>Maker and checker</h3><div class="muted">No owner-entered figure reaches the corporate score until it is approved.</div></div>
+  <div class="card"><h3>Data residency</h3><div class="muted">RISE production runs on infrastructure hosted in Oman, designed for PDPL compliance.</div></div></div>`;}
+
+function vBoard(i){const sc=total(KPIS,i),rs=risks().slice(0,4),on=KPIS.filter(k=>calc(k,i).score>=100).length;
+  return `<div class="report"><div class="rowf noprint" style="margin-bottom:12px"><span class="muted">Generated from the live scorecard. No slides to build.</span><span class="sp"></span><button class="btn" data-act="csv">Export CSV</button><button class="btn pri" data-act="print">Print / Save as PDF</button></div>
+  <div class="card"><div class="kick">NEDC · Corporate performance report · illustrative data</div><h2 style="font-size:24px;margin:6px 0 2px">Year to date ${MONTHS[i]} 2026</h2>
+   <div class="stat"><div><span>Corporate score</span><b>${fmt(sc,1)}%</b></div><div><span>On or above target</span><b>${on} of ${KPIS.length}</b></div><div><span>Needing attention</span><b>${risks().length}</b></div></div>
+   <div class="ai"><div class="kick">Headline</div><div style="margin-top:4px">${esc(answer('corporate score'))}</div></div></div>
+  <div class="card" style="margin-top:16px"><h2>By perspective</h2><table><tr><th>Perspective</th><th class="num">Weight</th><th class="num">Score</th><th>KPIs below target</th></tr>${PERSP.map(p=>{const ks=KPIS.filter(k=>k.p===p.id);const low=ks.filter(k=>calc(k,i).score<100).map(k=>k.name).join(', ')||'None';return `<tr><td><b>${p.num} ${p.name}</b></td><td class="num">${ks.reduce((s,k)=>s+k.w,0)}%</td><td class="num">${fmt(total(ks,i),0)}</td><td>${low}</td></tr>`;}).join('')}</table></div>
+  <div class="card" style="margin-top:16px"><h2>Items for management attention</h2>${rs.length?rs.map(({k,f})=>`<div class="chk"><b class="${f.score>=50?'wn':'no'}">!</b><div><b>${k.name}</b> · ${pct(f.now.ach)} of target, projected ${f.st[1].toLowerCase()} at year end<div class="muted">${esc(k.rec||'Owner to provide a recovery plan.')}</div><div class="tiny">Owner: ${k.owner}${S.notes[k.id]&&S.notes[k.id].st==='approved'?' · Owner update: '+esc(S.notes[k.id].text):''}</div></div></div>`).join(''):'<div class="muted">None.</div>'}</div></div>`;}
+
+/* ---------------- sign-in: real accounts; the server decides who may enter ---------------- */
+function signinHTML(){const head=`<div class="si"><div class="brand" style="border:0;padding:0;margin:0"><b>NEDC<i>.</i></b><span>Nama Electricity Distribution · RISE pilot</span></div>`;
+  const err=S.err?`<div class="banner" style="margin-top:12px">${esc(S.err)}</div>`:'';
+  if(TOKEN&&S.mustChange)return head+`<h2 style="margin:18px 0 4px;font-size:22px">Choose your own password</h2><div class="muted">You signed in as <b>${esc(me().name)}</b> with a temporary password. Choose your own (8 characters or more) before the pilot opens.</div>${err}
+   <div style="margin-top:14px">${TEMP_PW?'':'<div class="field"><label for="cp-old">Temporary password</label><input id="cp-old" type="password" autocomplete="current-password"></div>'}
+   <div class="field"><label for="cp-new">New password</label><input id="cp-new" type="password" autocomplete="new-password"></div>
+   <div class="field"><label for="cp-again">New password again</label><input id="cp-again" type="password" autocomplete="new-password"></div></div>
+   <div class="rowf"><button class="link" data-act="switch">Sign out</button><span class="sp"></span><button class="btn pri" data-act="chpw">Save and continue</button></div></div>`;
+  if(TOKEN)return head+`<div class="muted" style="margin-top:18px">Opening the pilot…</div>${err}<div class="rowf" style="margin-top:12px"><button class="link" data-act="switch">Sign out</button></div></div>`;
+  return head+`<h2 style="margin:18px 0 4px;font-size:22px">Sign in</h2><div class="muted">Each account has one role, and the role decides what that person can see and do. Use the email and the temporary password you were given. All figures in this pilot are illustrative and are not NEDC data.</div>${err}
+   <div style="margin-top:14px"><div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="username" placeholder="name@nedc.pilot"></div>
+   <div class="field"><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password"></div></div>
+   <div class="rowf"><span class="tiny">Production RISE signs people in through the organisation's own sign-in.</span><span class="sp"></span><button class="btn pri" data-act="signin">Sign in</button></div></div>`;}
+async function doSignIn(){const g=x=>document.getElementById(x);const email=g('si-email').value.trim(),pw=g('si-pw').value;
+  if(!email||!pw){S.err='Enter your email and password.';render();return;}
+  try{const r=await api('nedc_sign_in',{p_email:email,p_password:pw});TOKEN=r.token;try{sessionStorage.setItem(TOKEN_KEY,TOKEN);}catch(e){}
+    TEMP_PW=r.must_change?pw:null;S.err='';await refresh();render();if(S.ready)toast('Signed in as '+me().name);}
+  catch(e){S.err=e.message;render();}}
+async function doChangePw(){const g=x=>document.getElementById(x);const a=g('cp-new').value,b=g('cp-again').value,old=TEMP_PW||(g('cp-old')?g('cp-old').value:'');
+  if(a!==b){S.err='The two new passwords are not the same.';render();return;}
+  try{await api('nedc_change_password',{p_old:old,p_new:a});TEMP_PW=null;S.err='';await refresh();render();if(S.ready)toast('Password saved. Signed in as '+me().name);}
+  catch(e){S.err=e.message;render();}}
+function flashHTML(){return S.flash?`<div class="banner" style="margin-bottom:16px"><div class="rowf"><div><b>Temporary password for ${esc(S.flash.email)}:</b> <code style="font-size:15px;user-select:all">${esc(S.flash.pw)}</code><div class="tiny">Shown once. Pass it to the account holder; they must choose their own password at first sign-in.</div></div><span class="sp"></span><button class="btn sm" data-act="flashx">Done</button></div></div>`:'';}
+/* supporting indicators under a KPI: the labels follow Nama's own reporting; the values are illustrative and come from the server */
+function extrasHTML(k){const x=S.extras[k.id];if(!x||!x.length)return '';
+  return `<div class="kick" style="margin-top:12px">Supporting indicators · illustrative · as at ${esc(x[0].at)}</div><div class="stat" style="flex-wrap:wrap">${x.map(r=>`<div><span>${esc(r.l)}</span><b style="font-size:15px;padding-top:6px">${esc(r.v)}</b></div>`).join('')}</div>`;}
+
+/* ---------------- accounts and roles ---------------- */
+function vUsers(){const roleSel=(u)=>`<select data-urole="${u.id}" aria-label="Role for ${esc(u.name)}" ${u.id===S.uid?'disabled':''}>${Object.keys(ROLES).map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${ROLES[r].name}</option>`).join('')}</select>`;
+  const rows=S.users.map(u=>{const scoped=u.role==='owner'||u.role==='reporter';return `<tr style="${u.on?'':'opacity:.5'}"><td><div class="rowf" style="flex-wrap:nowrap"><span class="av">${initials(u.name)}</span><div><div class="kname">${esc(u.name)}${u.id===S.uid?' <span class="tiny">(you)</span>':''}</div><div class="code">${esc(u.email)}</div></div></div></td>
+   <td>${roleSel(u)}</td><td>${scoped?`<input data-uscope="${u.id}" value="${Array.isArray(u.scope)?u.scope.join(', '):''}" aria-label="KPI scope for ${esc(u.name)}" style="width:190px;border:1px solid var(--line);border-radius:8px;padding:5px 8px" placeholder="e.g. OPS-01, OPS-02">`:'<span class="muted">All KPIs (read'+(u.role==='cpm'?' and control':' only')+')</span>'}</td>
+   <td><span class="tag ${u.on?'s-on':'s-na'}">${u.on?'Active':'Inactive'}</span></td><td><button class="btn sm" data-act="utoggle" data-id="${u.id}">${u.on?'Deactivate':'Reactivate'}</button> <button class="btn sm" data-act="upw" data-id="${u.id}" ${u.id===S.uid?'disabled':''}>New password</button></td></tr>`;}).join('');
+  const mx=PERMS.map(([p,l])=>`<tr><td>${l}</td>${Object.keys(ROLES).map(r=>`<td>${ROLES[r].p.includes(p)?(p==='enter'||p==='note')&&(r==='owner'||r==='reporter')?'Own KPIs':'✓':'<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('');
+  return flashHTML()+`<div class="card"><div class="rowf"><h2 style="margin:0">Pilot accounts</h2><span class="sp"></span><span class="tiny">${S.users.filter(u=>u.on).length} active of ${S.users.length}</span></div>
+   <table style="margin-top:10px"><tr><th>Account</th><th>Role</th><th>KPI scope</th><th>Status</th><th></th></tr>${rows}</table></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Add an account</h2>
+    <div class="field"><label for="nu-name">Name or position</label><input id="nu-name" placeholder="e.g. GM Projects"></div>
+    <div class="field"><label for="nu-email">Email</label><input id="nu-email" placeholder="name@nedc.pilot"></div>
+    <div class="field"><label for="nu-role">Role</label><select id="nu-role">${Object.keys(ROLES).map(r=>`<option value="${r}" ${r==='owner'?'selected':''}>${ROLES[r].name}</option>`).join('')}</select></div>
+    <div class="field"><label for="nu-scope">KPI scope (for KPI Owner and Data Reporter; hold Ctrl or Cmd to pick several)</label><select id="nu-scope" multiple size="6">${KPIS.map(k=>`<option value="${k.id}">${k.id} · ${k.name}</option>`).join('')}</select></div>
+    <div class="rowf"><span class="sp"></span><button class="btn pri" data-act="uadd">Create account</button></div></div>
+   <div class="card"><h2>What each role can do</h2><table class="mx"><tr><th>Permission</th>${Object.keys(ROLES).map(r=>`<th>${ROLES[r].name}</th>`).join('')}</tr>${mx}</table>
+    <div class="tiny" style="margin-top:10px">Every role can read the scorecard, the cascade and the risk radar. Role and scope changes are recorded in the audit trail.</div></div></div>`;}
+
+/* ---------------- deck studio ---------------- */
+let presenting=-1;
+function edt(sl,f,txt,edit,cls){return `<div class="${cls}" ${edit?`contenteditable="true" data-sf="${f}" data-sid="${sl.id}" spellcheck="false"`:''}>${esc(txt)}</div>`;}
+function slTheme(sl){const t=S.deck.theme;if(t==='vision')return 'vision';if(t==='dark')return 'dark';return sl.type==='title'?'title':(sl.type==='vision'||sl.type==='pillar')?'vision':'content';}
+function vTrack(t,i){const ref=t[2];if(ref==='score')return `Corporate score ${fmt(total(KPIS,i),1)}% against a target of 100`;
+  if(ref==='exc'){const n=KPIS.filter(k=>calc(k,i).score>=120).length;return `${n} of ${KPIS.length} KPIs in the exceptional band`;}
+  if(!ref)return '<span style="opacity:.7">Not yet in the pilot scorecard</span>';const k=K(ref),c=calc(k,i);
+  return `${k.name}: <b>${fmt(c.a,k.dec)}${k.unit==='%'?'%':k.unit?' '+k.unit:''}</b> YTD against ${fmt(c.t,k.dec)} ${tag(c.st)}`;}
+function slideHTML(sl,i,edit,num){const th=slTheme(sl),M=MONTHS[i];let h='';
+  if(sl.type==='title'){h=`<div style="margin:auto 0 9cqw"><div class="sl-kick">Nama Electricity Distribution · FY 2026</div>${edt(sl,'title',sl.title,edit,'sl-t" style="font-size:5cqw;margin-top:1.2cqw')}${edt(sl,'sub',sl.sub||`Year to date ${M} 2026 · prepared by Corporate Performance`,edit,'sl-b')}</div>`;}
+  else if(sl.type==='vision'){h=`<div style="text-align:center"><div class="v-mark">0601+</div>${edt(sl,'title',sl.title,edit,'sl-kick" style="margin-top:.6cqw;font-size:1.4cqw')}</div>
+    <div class="v-grid" style="grid-template-columns:repeat(4,1fr)">${PILLARS.map(p=>`<div class="v-card"><div class="v-g">${p.glyph}</div>${p.targets.map(t=>`<div class="v-line"><b>${t[0]}</b><span class="ar">${t[1]}</span></div>`).join('')}</div>`).join('')}</div>
+    <div class="sl-s" style="text-align:center;margin-top:1.4cqw">An ambitious, measurable vision that sets our destination and how each of us contributes to it.<br><span class="ar">رؤية طموحة وقابلة للقياس، تحدد وجهتنا وكيف يُسهم كل واحد منا في تحقيقها</span></div>`;}
+  else if(sl.type==='pillar'){const p=PILLARS.find(x=>x.id===sl.pl)||PILLARS[0];
+    h=`<div class="rowf" style="flex-wrap:nowrap;gap:2cqw"><div class="v-g" style="font-size:6.5cqw;margin:0">${p.glyph}</div><div style="flex:1"><div class="sl-kick">0601+ vision · where we are · YTD ${M} 2026</div>${edt(sl,'title',sl.title||p.name,edit,'sl-t" style="margin-bottom:0')}</div></div>
+    <div class="v-grid" style="grid-template-columns:repeat(${p.targets.length},1fr)">${p.targets.map(t=>`<div class="v-card"><div style="font-size:1.9cqw;font-weight:600;line-height:1.2">${t[0]}</div><div class="ar" style="font-size:1.4cqw;opacity:.9;margin:.3cqw 0 1cqw">${t[1]}</div><div class="sl-kick" style="font-size:.95cqw">Pilot scorecard</div><div class="sl-s" style="margin-top:.3cqw">${vTrack(t,i)}</div></div>`).join('')}</div>
+    <div class="sl-s" style="margin-top:1.4cqw;opacity:.9">${p.id==='plus'?'Enablers: People and Culture · Governance · Technology Transformation':'Vision targets are the long-term destination. The scorecard figures show this year\'s position against this year\'s target.'}</div>`;}
+  else if(sl.type==='score'){const sc=total(KPIS,i),prev=i>0?total(KPIS,i-1):null,on=KPIS.filter(k=>calc(k,i).score>=100).length;
+    h=`<div class="sl-kick">Corporate score · YTD ${M} 2026</div>${edt(sl,'title',sl.title,edit,'sl-t')}<div class="sl-row" style="align-items:center"><div><div class="sl-big">${fmt(sc,1)}<span style="font-size:4cqw">%</span></div><div class="sl-s" style="opacity:.7;margin-top:.8cqw">Target 100 · stretch to 120</div></div>
+     <div style="flex:1"><div class="sl-row" style="margin-bottom:1.6cqw"><div class="sl-stat"><span>On or above target</span><b>${on} of ${KPIS.length}</b></div><div class="sl-stat"><span>Change on last month</span><b>${prev==null?'–':(sc-prev>=0?'+':'')+fmt(sc-prev,1)}</b></div><div class="sl-stat"><span>Need attention</span><b>${risks().length}</b></div></div>
+     ${PERSP.map(p=>{const v=total(KPIS.filter(k=>k.p===p.id),i);return `<div class="sl-s" style="display:flex;align-items:center;gap:1.4cqw;margin-bottom:.8cqw"><span style="width:15cqw">${p.name}</span><span class="sl-bar"><i style="width:${Math.min(100,v/1.2)}%"></i></span><b style="width:4cqw;text-align:right">${fmt(v,0)}</b></div>`;}).join('')}</div></div>`;}
+  else if(sl.type==='persp'){h=`<div class="sl-kick">Scorecard · YTD ${M} 2026</div>${edt(sl,'title',sl.title,edit,'sl-t')}<table><tr><th>Perspective</th><th class="num">Weight</th><th class="num">Score</th><th>KPIs below target</th></tr>${PERSP.map(p=>{const ks=KPIS.filter(k=>k.p===p.id);return `<tr><td><b>${p.num} ${p.name}</b></td><td class="num">${ks.reduce((s,k)=>s+k.w,0)}%</td><td class="num"><b>${fmt(total(ks,i),0)}</b></td><td>${ks.filter(k=>calc(k,i).score<100).map(k=>k.name).join(', ')||'None'}</td></tr>`;}).join('')}</table>`;}
+  else if(sl.type==='kpi'){const k=K(sl.kpi)||KPIS[0],c=calc(k,i),n=S.notes[k.id];
+    h=`<div class="sl-kick">KPI spotlight · ${k.id} · ${k.owner}</div><div class="rowf" style="flex-wrap:nowrap">${edt(sl,'title',sl.title||k.name,edit,'sl-t" style="flex:1')}${tag(c.st)}</div>
+     <div class="sl-row"><div style="flex:1"><div class="sl-row" style="gap:3cqw;margin-bottom:1.4cqw"><div class="sl-stat"><span>YTD target</span><b>${fmt(c.t,k.dec)}</b></div><div class="sl-stat"><span>YTD actual</span><b>${fmt(c.a,k.dec)}</b></div><div class="sl-stat"><span>Achievement</span><b>${pct(c.ach)}</b></div><div class="sl-stat"><span>Score</span><b>${c.score}</b></div></div>
+     <div class="sl-s">${esc(insight(k))}</div></div><div style="width:34%">${spark(k,i,300,80)}<div class="sl-kick" style="margin-top:1cqw">Owner commentary</div>${edt(sl,'body',sl.body||(n&&n.st==='approved'?n.text:'No approved owner update yet.'),edit,'sl-s')}</div></div>`;}
+  else if(sl.type==='risks'){const rs=risks().slice(0,4);h=`<div class="sl-kick">Risk radar · YTD ${M} 2026</div>${edt(sl,'title',sl.title,edit,'sl-t')}${rs.length?rs.map(({k,f})=>`<div class="sl-s" style="display:flex;gap:1.6cqw;align-items:flex-start;margin-bottom:1.1cqw"><div style="width:21cqw;flex:none"><b>${k.name}</b><br>${tag(f.st)}</div><div style="flex:1">${pct(f.now.ach)} of target now. ${esc(k.rec||'Owner to provide a recovery plan.')}</div></div>`).join(''):'<div class="sl-b">No KPI is flagged this period.</div>'}`;}
+  else{h=`<div class="sl-kick">YTD ${M} 2026</div>${edt(sl,'title',sl.title,edit,'sl-t')}${edt(sl,'body',sl.body,edit,'sl-b')}`;}
+  const arch=th==='title'?'<svg class="arch" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C300,96 700,92 1000,6 L1000,110 L0,110 Z" fill="#fff"/></svg>'
+    :th==='content'?'<svg class="arch" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C300,100 700,96 1000,4 L1000,30 C700,118 300,118 0,62 Z" fill="#F6323E"/></svg>':'';
+  const mark=S.deck.logo?`<img src="${S.deck.logo}" alt="Logo">`:'<span>NEDC · powered by RISE</span>';
+  return `<div class="slide th-${th}"><div class="sl-in">${h}</div>${arch}<div class="sl-foot">${mark}<span>Illustrative data · ${num}</span></div></div>`;}
+function vDeck(i){const sl=S.deck.slides;if(S.ds>=sl.length)S.ds=sl.length-1;const cur=sl[S.ds],ed=can('deck');
+  const thumbs=sl.map((x,j)=>`<button class="thumb ${j===S.ds?'on':''}" data-act="dsel" data-id="${j}" aria-label="Slide ${j+1}"><span>${j+1}</span>${slideHTML(x,i,false,j+1)}</button>`).join('');
+  const tools=ed?`<select class="pill" id="dtype" aria-label="Slide type"><option value="text">Text slide</option><option value="vision">0601+ vision overview</option><option value="pillar">0601+ pillar progress</option><option value="kpi">KPI spotlight</option><option value="score">Corporate score</option><option value="persp">Perspective table</option><option value="risks">Risks and actions</option><option value="title">Section title</option></select>
+     <button class="btn sm" data-act="dadd">+ Add</button><button class="btn sm" data-act="ddup">Duplicate</button><button class="btn sm" data-act="ddel">Delete</button><button class="btn sm" data-act="dup" aria-label="Move slide up">↑</button><button class="btn sm" data-act="ddown" aria-label="Move slide down">↓</button>
+     <select class="pill" id="dtheme" aria-label="Theme">${[['nama','Nama brand template'],['vision','0601+ vision style'],['dark','Charcoal']].map(([v,l])=>`<option value="${v}" ${S.deck.theme===v?'selected':''}>${l}</option>`).join('')}</select>
+     ${cur.type==='pillar'?`<select class="pill" id="dpl" aria-label="Pillar on this slide">${PILLARS.map(p=>`<option value="${p.id}" ${cur.pl===p.id?'selected':''}>${p.glyph} · ${p.name}</option>`).join('')}</select>`:''}
+     ${cur.type==='kpi'?`<select class="pill" id="dkpi" aria-label="KPI on this slide">${KPIS.map(k=>`<option value="${k.id}" ${cur.kpi===k.id?'selected':''}>${k.id} · ${k.name}</option>`).join('')}</select>`:''}`
+    :`<span class="tag s-na">View only</span><span class="tiny">Only Corporate Performance accounts can edit decks.</span>`;
+  return `<div class="rowf" style="margin-bottom:12px">${tools}<span class="sp"></span>${ed?`<label class="btn sm" style="cursor:pointer">${S.deck.logo?'Change logo':'Add logo'}<input type="file" id="dlogo" accept="image/png,image/svg+xml,image/jpeg" style="display:none"></label>${S.deck.logo?'<button class="btn sm" data-act="dlogox">Remove logo</button>':''}<button class="btn sm" data-act="dreset">Reset deck</button>`:''}<button class="btn" data-act="dpdf">Export PDF</button><button class="btn pri" data-act="dpresent">Present</button></div>
+  <div class="deck"><div>${thumbs}</div><div>${slideHTML(cur,i,ed,S.ds+1)}
+   <div class="tiny" style="margin-top:8px">${ed?'Click any title or text on the slide to edit it. Slides follow the Nama PowerPoint template: red title slides, white content slides with the red arch, Avenir Next headlines. ':''}Numbers, tables and charts are live: they follow the selected period and update as figures are approved.</div></div></div>`;}
+function presentAt(j){presenting=j;const el=document.getElementById('present');if(j<0){el.classList.remove('show');el.innerHTML='';return;}
+  el.innerHTML=`<div class="wrap">${slideHTML(S.deck.slides[j],S.per,false,j+1)}</div><div class="hint">${j+1} / ${S.deck.slides.length} · arrows to move · Esc to exit</div>`;el.classList.add('show');}
+function deckPDF(){const el=document.getElementById('printdeck');el.innerHTML=S.deck.slides.map((x,j)=>`<div class="pslide">${slideHTML(x,S.per,false,j+1)}</div>`).join('');
+  document.body.classList.add('deckprint');apiLog('deckpdf');const done=()=>{document.body.classList.remove('deckprint');el.innerHTML='';window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);window.print();}
+
+/* ---------------- shell ---------------- */
+const VIEWS={deck:vDeck,users:vUsers,vision:vVision,score:vScore,details:vDetails,cascade:vCascade,risk:vRisk,ask:vAsk,smart:vSmart,intake:vIntake,approvals:vApprovals,audit:vAudit,board:vBoard};
+function render(){const gate=!TOKEN||!S.ready;const si=document.getElementById('signin');si.classList.toggle('show',gate);if(gate){si.innerHTML=signinHTML();return;}const L=latest();if(S.per>L)S.per=L;if(NEED[S.view]&&!can(NEED[S.view]))S.view='vision';const u=me();
+  document.getElementById('nav').innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.filter(([id])=>!NEED[id]||can(NEED[id])).map(([id,n])=>`<button class="nav ${S.view===id?'on':''}" data-act="go" data-id="${id}">${n}${id==='approvals'&&pending().length?`<span class="n">${pending().length}</span>`:''}</button>`).join('')).join('');
+  const t=TITLES[S.view];document.getElementById('title').innerHTML=`${t[0]}<small>${t[1]}</small>`;
+  const per=document.getElementById('per');per.innerHTML=Array.from({length:L+1},(_,i)=>`<option value="${i}" ${i===S.per?'selected':''}>YTD ${MONTHS[i]} 2026</option>`).join('');
+  document.getElementById('acct').innerHTML=`<b>${esc(u.name)}</b> · ${ROLES[u.role].name} ▾`;
+  document.getElementById('banner').innerHTML=`<b>Pilot environment.</b> All figures are illustrative and are not NEDC data. Signed in as <b>${esc(u.name)}</b> (${ROLES[u.role].name}${u.scope==='all'?'':' · '+scopeText(u)}).`;
+  document.getElementById('view').innerHTML=VIEWS[S.view](S.per);save();
+  if(S.sel){const el=document.getElementById('k-'+S.sel);if(el)el.scrollIntoView({block:'start'});S.sel=null;}
+  const ch=document.getElementById('chat');if(ch)ch.scrollTop=ch.scrollHeight;}
+function go(v){S.view=v;render();window.scrollTo(0,0);}
+function exportCSV(){const i=S.per;const lines=[['Code','KPI','Perspective','Weight %','YTD target','YTD actual','Achievement %','Score','Status']].concat(KPIS.map(k=>{const c=calc(k,i);return [k.id,k.name,PERSP.find(p=>p.id===k.p).name,k.w,c.t.toFixed(k.dec),c.a,c.ach.toFixed(1),c.score,c.st[1]];}));
+  const csv=lines.map(r=>r.map(x=>/[",]/.test(String(x))?'"'+String(x).replace(/"/g,'""')+'"':x).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`nedc-scorecard-ytd-${MONTHS[i].toLowerCase()}-2026.csv`;document.body.appendChild(a);a.click();a.remove();apiLog('csv');toast('Scorecard exported');}
+const TOUR=[['vision','Strategy first','Sign in as Chief Executive Officer. Each 0601+ pillar score is built from the KPIs linked to it.'],
+ ['score','One scorecard','Weights, five-band scoring and the master total, calculated live.'],
+ ['details','KPI detail','Open Operations and show SAIDI: target, trend, scoring band and insight. The CEO account cannot edit anything.'],
+ ['cascade','Cascade','Pillar → KPI → unit → initiative: every corporate KPI traced to the unit that owns it and the initiatives behind it.'],
+ ['intake','Owner submits','Switch account to Chief Operations Officer. Load the sample file and validate: only their three KPIs are accepted. Submit them.'],
+ ['approvals','Maker and checker','Switch to Manager, Corporate Performance. Approve the three submissions.'],
+ ['intake','Load the rest','Still as Corporate Performance: load the sample file, delete the OPS-09 line, change CSI-01 to 82 and CMP-01 to 0.08, validate and load. The period moves to August.'],
+ ['risk','Early warning','Projected year-end score, score points at risk and recommended actions.'],
+ ['ask','Ask RISE','Ask “Why is SAIDI off track?” or “Which KPIs are at risk?”'],
+ ['smart','KPI governance','Run the weak example, then the strong one, to show the SMART gate.'],
+ ['deck','Deck Studio','The deck follows the Nama brand template and opens with the 0601+ vision. Edit a title, add a pillar or KPI slide, then Present. The numbers are already August.'],
+ ['users','Accounts and roles','Show the role matrix, add an account and change a KPI scope.'],
+ ['audit','Audit trail','Close on the audit trail: every sign-in, submission, approval and change, by account.']];
+function tourHTML(){return `<div class="rowf"><b>Demo tour · ${TOUR.length} steps</b><span class="sp"></span><button class="link" data-act="tour">Close</button></div><ol>${TOUR.map(([v,t,d])=>`<li><button data-act="go" data-id="${v}">${t}</button> <div class="muted">${d}</div></li>`).join('')}</ol>`;}
+
+async function saveDeck(action){try{S.deck=await api('nedc_deck_save',{p_deck:S.deck,p_action:action});}catch(e){toast(e.message);try{await refresh();}catch(x){}}}
+document.addEventListener('click',async e=>{if(presenting>=0){const n=S.deck.slides.length;if(presenting<n-1)presentAt(presenting+1);else presentAt(-1);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='signin'){await doSignIn();return;}
+  if(a==='chpw'){await doChangePw();return;}
+  if(a==='switch'){if(TOKEN){try{await api('nedc_log_event',{p_kind:'signout'});}catch(x){}}signedOut();S.err='';render();return;}
+  if(a==='tour'){const t=document.getElementById('tourbox');t.innerHTML=tourHTML();t.classList.toggle('show');return;}
+  if(!TOKEN||!S.ready)return;
+  if(a==='go'){try{await refresh();}catch(x){}go(id);}                      /* every screen opens on the shared data as it is now */
+  else if(a==='open'){const k=K(id);S.persp=k.p;S.sel=id;S.view='details';render();}
+  else if(a==='persp'){S.persp=id;render();}
+  else if(a==='okr'){S.okr=id==='1';render();}
+  else if(a==='csv')exportCSV();
+  else if(a==='print'){apiLog('boardpdf');window.print();}
+  else if(a==='note'){const ta=document.querySelector(`[data-note="${id}"]`),text=ta.value.trim();if(!text){toast('Write an update first');return;}
+    await act('nedc_note',{p_code:id,p_text:text},r=>r.confirmed?'Update confirmed':'Sent to Corporate Performance');S.sel=id;render();}
+  else if(a==='approve'||a==='reject'){await act('nedc_decide',{p_id:+id,p_approve:a==='approve'});render();}
+  else if(a==='approveall'){const r=await act('nedc_approve_all',{},r=>`${r.approved} items approved`);if(r)S.per=latest();render();}
+  else if(a==='sample'){S.csv=SAMPLE_CSV.replace(/2026-08/g,'2026-'+String(Math.min(12,latest()+2)).padStart(2,'0'));csvRows=null;render();}
+  else if(a==='validate'){S.csv=document.getElementById('csv').value;const r=await act('nedc_intake',{p_csv:S.csv,p_commit:false});csvRows=r?r.rows:null;render();}
+  else if(a==='load'){const r=await act('nedc_intake',{p_csv:S.csv,p_commit:true});if(!r){render();return;}
+    csvRows=null;S.csv='';if(r.direct){S.per=latest();toast(`${r.loaded} rows loaded`);render();}else{toast(`${r.loaded} rows sent for approval`);go('approvals');}}
+  else if(a==='chip'){ask(b.textContent);}
+  else if(a==='ask'){const q=document.getElementById('q').value.trim();if(q)ask(q);}
+  else if(a==='smart'){smartForm=Object.assign({},id==='good'?SMART_GOOD:SMART_BAD);render();}
+  else if(a==='uadd'){if(!can('users'))return;const g=x=>document.getElementById(x);const name=g('nu-name').value.trim(),email=g('nu-email').value.trim(),role=g('nu-role').value;
+    const sc=[...g('nu-scope').selectedOptions].map(o=>o.value);
+    if(!name||!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a name and a valid email');return;}
+    const scoped=role==='owner'||role==='reporter';if(scoped&&!sc.length){toast('Select at least one KPI for this role');return;}
+    const r=await act('nedc_user_add',{p_name:name,p_email:email,p_role:role,p_scope:scoped?sc:null},'Account created');if(r)S.flash={email:r.email,pw:r.temp_password};render();}
+  else if(a==='utoggle'){if(!can('users'))return;const x=S.users.find(x=>x.id===id);if(x.id===S.uid){toast('You cannot deactivate your own account');return;}
+    await act('nedc_user_set_active',{p_id:id,p_on:!x.on});render();}
+  else if(a==='upw'){if(!can('users'))return;const r=await act('nedc_user_new_password',{p_id:id},'Temporary password issued');if(r)S.flash={email:r.email,pw:r.temp_password};render();window.scrollTo(0,0);}
+  else if(a==='flashx'){S.flash=null;render();}
+  else if(a==='dsel'){S.ds=+id;render();}
+  else if(a==='dlogox'){if(!can('deck'))return;S.deck.logo='';await saveDeck('logox');render();}
+  else if(a==='dpresent'){apiLog('present');presentAt(S.ds);}
+  else if(a==='dpdf'){deckPDF();}
+  else if(['dadd','ddup','ddel','dup','ddown','dreset'].includes(a)){if(!can('deck')){toast('Only Corporate Performance accounts can edit decks');return;}const sl=S.deck.slides,i=S.ds;let what=null;
+    if(a==='dadd'){const type=document.getElementById('dtype').value;const base={vision:{title:'Our Company Vision'},pillar:{title:'',pl:'zero'},title:{title:'New section',sub:''},score:{title:'Where we stand'},persp:{title:'Performance by perspective'},kpi:{title:'',kpi:KPIS[0].id,body:''},risks:{title:'Early warnings and recommended actions'},text:{title:'New slide',body:'Click to edit this text'}}[type];
+      sl.splice(i+1,0,Object.assign({id:S.deck.n++,type},base));S.ds=i+1;what='add:'+type;}
+    else if(a==='ddup'){sl.splice(i+1,0,Object.assign({},sl[i],{id:S.deck.n++}));S.ds=i+1;what='dup';}
+    else if(a==='ddel'){if(sl.length<2){toast('A deck needs at least one slide');return;}sl.splice(i,1);S.ds=Math.min(i,sl.length-1);what='del';}
+    else if(a==='dup'&&i>0){[sl[i-1],sl[i]]=[sl[i],sl[i-1]];S.ds=i-1;what='move';}
+    else if(a==='ddown'&&i<sl.length-1){[sl[i+1],sl[i]]=[sl[i],sl[i+1]];S.ds=i+1;what='move';}
+    else if(a==='dreset'){S.ds=0;what='reset';}
+    if(what)await saveDeck(what);render();}
+});
+/* Ask RISE. The presenter's laptop may answer through a language model (demonstration); otherwise, or if that fails or
+   quotes a figure the scorecard does not hold, the answer is calculated here from the scorecard data. Each is labelled. */
+async function ask(q){const history=S.chat.filter(m=>!m.wait).slice(-6).map(m=>({r:m.r,t:m.t}));
+  S.chat.push({r:'q',t:q},{r:'a',t:'…',wait:true});apiLog('ask',q);render();
+  let text=null;
+  try{if(!AI)throw 0;const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json','x-nedc-session':TOKEN},body:JSON.stringify({q,history})});
+    if(r.ok){const j=await r.json();if(j&&j.ok&&j.text)text=j.text;}}catch(e){}
+  const i=S.chat.findIndex(m=>m.wait);if(i>=0)S.chat[i]=text?{r:'a',t:text,src:'model'}:{r:'a',t:answer(q),src:'rules'};
+  if(S.chat.length>40)S.chat=S.chat.slice(-40);render();}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.sf)t.dataset.was=t.innerText.replace(/\u00a0/g,' ').trim();});
+document.addEventListener('focusout',async e=>{const t=e.target;if(!t.dataset||!t.dataset.sf)return;const sl=S.deck.slides.find(x=>x.id===+t.dataset.sid);if(!sl||!can('deck'))return;
+  const v=t.innerText.replace(/\u00a0/g,' ').trim();if(v!==t.dataset.was&&(sl[t.dataset.sf]||'')!==v){sl[t.dataset.sf]=v;await saveDeck('edit');const th=document.querySelector(`.thumb[data-id="${S.ds}"] .slide`);if(th)th.outerHTML=slideHTML(S.deck.slides[S.ds],S.per,false,S.ds+1);}});
+document.addEventListener('keydown',e=>{if(presenting>=0){const n=S.deck.slides.length;
+    if(e.key==='Escape')presentAt(-1);else if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();presentAt(Math.min(n-1,presenting+1));}
+    else if(['ArrowLeft','PageUp'].includes(e.key))presentAt(Math.max(0,presenting-1));return;}
+  if(e.key!=='Enter')return;
+  if(e.target.id==='si-pw'||e.target.id==='si-email'){doSignIn();return;}
+  if(e.target.id==='cp-again'){doChangePw();return;}
+  if(e.target.id==='q'){const q=e.target.value.trim();if(q)ask(q);}
+  if(e.target.dataset&&e.target.dataset.edit)e.target.blur();});
+document.addEventListener('change',async e=>{const t=e.target;if(!TOKEN||!S.ready)return;
+  if(t.id==='per'){S.per=+t.value;S.perSet=true;render();}
+  else if(t.dataset.edit){const id=t.dataset.edit,v=parseFloat(t.value),i=latest();
+    if(isNaN(v)){toast('Enter a number');render();return;}if(v===S.data[id][i]){return;}
+    await act('nedc_submit_value',{p_code:id,p_value:v},r=>r.changed?(r.direct?'Value updated':'Sent for approval'):null);S.sel=id;render();}
+  else if(t.dataset.sm){smartForm[t.dataset.sm]=t.value;render();}
+  else if(t.dataset.urole){if(!can('users'))return;if(t.dataset.urole===S.uid){toast('You cannot change your own role');render();return;}
+    await act('nedc_user_set_role',{p_id:t.dataset.urole,p_role:t.value});render();}
+  else if(t.dataset.uscope){if(!can('users'))return;const ids=t.value.split(/[ ,;]+/).map(v=>v.trim().toUpperCase()).filter(Boolean);const bad=ids.filter(v=>!K(v));
+    if(bad.length){toast('Unknown KPI code: '+bad.join(', '));render();return;}await act('nedc_user_set_scope',{p_id:t.dataset.uscope,p_scope:[...new Set(ids)]});render();}
+  else if(t.id==='dtheme'){if(!can('deck'))return;S.deck.theme=t.value;await saveDeck('theme');render();}
+  else if(t.id==='dpl'){if(!can('deck'))return;S.deck.slides[S.ds].pl=t.value;S.deck.slides[S.ds].title='';await saveDeck('pick');render();}
+  else if(t.id==='dlogo'&&t.files[0]){if(!can('deck'))return;const f=t.files[0];if(f.size>400000){toast('Logo file is too large. Use a file under 400 KB');return;}
+    const r=new FileReader();r.onload=async()=>{S.deck.logo=String(r.result);await saveDeck('logo');render();};r.readAsDataURL(f);}
+  else if(t.id==='dkpi'){if(!can('deck'))return;S.deck.slides[S.ds].kpi=t.value;S.deck.slides[S.ds].title='';await saveDeck('pick');render();}
+  else if(t.id==='file'&&t.files[0]){const name=t.files[0].name;const r=new FileReader();r.onload=async()=>{S.csv=String(r.result);apiLog('file',name);const v=await act('nedc_intake',{p_csv:S.csv,p_commit:false});csvRows=v?v.rows:null;render();};r.readAsText(t.files[0]);}
+});
+(async()=>{if(TOKEN){render();try{await refresh();}catch(e){if(TOKEN){signedOut();S.err=e.message;}}}render();})();
+</script>
+</body>
+</html>
+
